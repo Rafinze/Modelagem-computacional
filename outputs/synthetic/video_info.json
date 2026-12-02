@@ -1,0 +1,15 @@
+{
+  "video_id": "synthetic",
+  "video": "data/synthetic/synthetic.mp4",
+  "fps": 15.0,
+  "n_frames": 120,
+  "width": 640,
+  "height": 480,
+  "duration_s": 8.0,
+  "frames_extracted": 120,
+  "frame_step": 1,
+  "start_utc": "2026-08-20T17:00:00+00:00",
+  "lat": -23.2237,
+  "lon": -45.9009,
+  "metadados_faltando": []
+}

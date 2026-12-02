@@ -1,0 +1,23 @@
+{
+  "detection@0.5": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "mean_iou_matched": 0.8791100811214825,
+    "images": 120
+  },
+  "segmentation": {
+    "iou_mean": 0.6334965490680683,
+    "iou_median": 0.6323351157323407,
+    "iou_std": 0.04741759385628925,
+    "dice_mean": 0.7746157307616499,
+    "dice_median": 0.7747610624490402,
+    "dice_std": 0.035342506733200926,
+    "area_ratio_mean": 0.7993482627684159,
+    "area_ratio_median": 0.6672384776512832,
+    "area_ratio_std": 0.29091540199671145
+  }
+}

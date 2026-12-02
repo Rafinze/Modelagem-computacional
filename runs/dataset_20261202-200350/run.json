@@ -1,0 +1,39 @@
+{
+  "step": "dataset",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:03:50",
+  "duration_s": 2.84,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "sources": {
+      "sintetico": 400
+    },
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    }
+  },
+  "metrics": {
+    "images_test": 60,
+    "images_train": 283,
+    "images_val": 57,
+    "groups_test": 8,
+    "groups_train": 49,
+    "groups_val": 9
+  },
+  "artifacts": []
+}

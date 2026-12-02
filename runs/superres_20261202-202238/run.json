@@ -1,0 +1,44 @@
+{
+  "step": "superres",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:22:38",
+  "duration_s": 58.9,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "downscale": 4,
+    "model": "realesr-general-x4v3",
+    "weights": "models/realesr-general-x4v3.pth",
+    "max_frames": 15
+  },
+  "metrics": {
+    "baixa_res_deteccao": 1.0,
+    "baixa_res_box_iou": 0.99,
+    "baixa_res_mask_iou": 0.902,
+    "baixa_res_psnr": 39.402,
+    "baixa_res_conf": 0.866,
+    "bicubica_deteccao": 1.0,
+    "bicubica_box_iou": 0.99,
+    "bicubica_mask_iou": 0.882,
+    "bicubica_psnr": 41.951,
+    "bicubica_conf": 0.867,
+    "real_esrgan_deteccao": 1.0,
+    "real_esrgan_box_iou": 0.923,
+    "real_esrgan_mask_iou": 0.728,
+    "real_esrgan_psnr": 39.642,
+    "real_esrgan_conf": 0.845
+  },
+  "artifacts": []
+}

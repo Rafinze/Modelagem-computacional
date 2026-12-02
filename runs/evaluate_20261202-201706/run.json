@@ -1,0 +1,44 @@
+{
+  "step": "evaluate",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:17:06",
+  "duration_s": 7.32,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "gt_masks": "data\\synthetic\\gt_masks",
+    "gt_labels": "data\\annotations\\synthetic\\labels"
+  },
+  "metrics": {
+    "det_tp": 120,
+    "det_fp": 0,
+    "det_fn": 0,
+    "det_precision": 1.0,
+    "det_recall": 1.0,
+    "det_f1": 1.0,
+    "det_mean_iou_matched": 0.8791100811214825,
+    "det_images": 120,
+    "seg_iou_mean": 0.6334965490680683,
+    "seg_iou_median": 0.6323351157323407,
+    "seg_iou_std": 0.04741759385628925,
+    "seg_dice_mean": 0.7746157307616499,
+    "seg_dice_median": 0.7747610624490402,
+    "seg_dice_std": 0.035342506733200926,
+    "seg_area_ratio_mean": 0.7993482627684159,
+    "seg_area_ratio_median": 0.6672384776512832,
+    "seg_area_ratio_std": 0.29091540199671145
+  },
+  "artifacts": []
+}

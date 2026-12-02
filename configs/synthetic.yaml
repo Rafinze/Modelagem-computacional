@@ -1,0 +1,31 @@
+# Vídeo sintético de verificação (gerado por `python -m pluma synthetic`).
+# Herda tudo de default.yaml e muda só o necessário.
+base: configs/default.yaml
+
+video:
+  path: data/synthetic/synthetic.mp4
+  metadata: data/synthetic/video_metadata.yaml
+  frame_step: 1
+
+detector:
+  backend: yolo
+  weights: models/pluma_yolo_sintetico.pt
+  imgsz: 416
+
+train:
+  data_yaml: data/datasets/sintetico/data.yaml
+  epochs: 15
+  imgsz: 416
+  batch: 16
+
+era5:
+  # ERA5 sintético com o vento verdadeiro do cenário (oeste, 5 m/s), gerado junto com o vídeo
+  source: file
+  netcdf_path: data/synthetic/era5_sintetico.nc
+
+beer_lambert:
+  source_end: auto
+
+evaluation:
+  gt_masks_dir: data/synthetic/gt_masks
+  truth: data/synthetic/ground_truth.yaml

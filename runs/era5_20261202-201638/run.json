@@ -1,0 +1,33 @@
+{
+  "step": "era5",
+  "status": "erro",
+  "error": "ValueError('time data \"2026-08-20T17:00:00.066667+00:00\" doesn\\'t match format \"%Y-%m-%dT%H:%M:%S%z\". You might want to try:\\n    - passing `format` if your strings have a consistent format;\\n    - passing `format=\\'ISO8601\\'` if your strings are all ISO8601 but not necessarily in exactly the same format;\\n    - passing `format=\\'mixed\\'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.')",
+  "started": "2026-12-02T20:16:38",
+  "duration_s": 0.01,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "source": "open-meteo",
+    "netcdf_path": "data/external/era5.nc",
+    "variables": [
+      "u10",
+      "v10",
+      "t2m"
+    ],
+    "spatial": "nearest",
+    "temporal": "linear"
+  },
+  "metrics": {},
+  "artifacts": []
+}

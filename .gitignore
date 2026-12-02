@@ -1,0 +1,29 @@
+# ambiente
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# dados volumosos / regeneráveis
+data/raw/*.mp4
+data/raw/*.mov
+data/raw/*.avi
+data/interim/
+data/datasets/
+data/external/
+data/synthetic/
+outputs/*/masks/
+
+# pesos baixados ou treinados (versione pelo nome do arquivo + run.json; ver models/README.md)
+models/*.pt
+models/*.pth
+models/*.ts
+*.pt
+
+# execuções completas do YOLO (gráficos/pesos); run.json e config.yaml são mantidos
+runs/**/weights/
+runs_*.log
+
+# execução provisória no vídeo atual (detector zero-shot): não é resultado
+outputs/video01/
+runs/**/args.yaml

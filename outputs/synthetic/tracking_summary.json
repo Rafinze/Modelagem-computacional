@@ -1,0 +1,20 @@
+{
+  "tracks": 1,
+  "main_track": 0,
+  "main_track_observations": 120,
+  "coverage": 1.0,
+  "gaps": 0,
+  "camera_motion_ok_frac": 1.0,
+  "camera_registered_to_reference_frac": 1.0,
+  "mean_abs_du_px_per_step": 3.1409539832410744,
+  "mean_du_px_s": 19.512233800592604,
+  "mean_dv_px_s": 2.519755319193244,
+  "net_displacement": {
+    "du_px": 154.79705481803464,
+    "dv_px": 19.990058865599735,
+    "direction_deg": -7.3582937749702415,
+    "frames": 119
+  },
+  "area_cv": 0.925551586026226,
+  "orientation_std_deg": 4.054908860734025
+}

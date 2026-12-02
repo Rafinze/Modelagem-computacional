@@ -1,0 +1,13 @@
+# Execução PROVISÓRIA no vídeo real enquanto não há detector treinado nem anotações.
+# Detector: YOLOE zero-shot ("smoke") com limiar baixo. As confianças ficam < 0,15:
+# os resultados servem para exercitar o pipeline, não como medida de desempenho.
+# Quando houver pesos treinados (D-Fire + anotações), use configs/default.yaml.
+base: configs/default.yaml
+
+detector:
+  backend: yoloe
+  conf: 0.05
+  open_vocab_prompts: ["smoke"]
+
+segmenter:
+  backend: sam

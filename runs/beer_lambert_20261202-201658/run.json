@@ -1,0 +1,39 @@
+{
+  "step": "beer_lambert",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:16:58",
+  "duration_s": 4.57,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "gamma": 2.2,
+    "background": "poly",
+    "inpaint_radius": 15,
+    "n_profiles": 12,
+    "profile_half_width_frac": 0.6,
+    "min_tau": 0.02,
+    "source_end": "auto"
+  },
+  "metrics": {
+    "profiles": 120,
+    "good_fits_r2>0.5": 114,
+    "median_profile_r2": 0.8935308173944299,
+    "tau_integral_cv": 0.4249784090783973,
+    "scattering_frames": 2,
+    "b_est": 0.432777017307274,
+    "a_est": 3.5393683508026323
+  },
+  "artifacts": []
+}

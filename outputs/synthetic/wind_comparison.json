@@ -1,0 +1,24 @@
+{
+  "product": "ERA5 SINTÉTICO (pluma.synthetic) - vento verdadeiro do cenário",
+  "grid_point": {
+    "lat": -23.25,
+    "lon": -46.0
+  },
+  "camera_lat": -23.2237,
+  "camera_lon": -45.9009,
+  "u10_ms": 5.0,
+  "v10_ms": 9.18485099360515e-16,
+  "wind_speed_ms": 5.0,
+  "wind_dir_from_deg": 270.0,
+  "t2m_C": 25.0,
+  "camera_azimuth_deg": 0.0,
+  "comparison": {
+    "wind_right_ms": 5.0,
+    "wind_forward_ms": 9.18485099360515e-16,
+    "cross_view_ratio": 1.0,
+    "n_steps": 119,
+    "agreement": 0.8067226890756303,
+    "mean_du_px": 1.3008155867061735,
+    "status": "compatível"
+  }
+}

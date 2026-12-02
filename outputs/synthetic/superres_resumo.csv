@@ -1,0 +1,4 @@
+variant,deteccao,box_iou,mask_iou,psnr,conf
+baixa_res,1.0,0.99,0.902,39.402,0.866
+bicubica,1.0,0.99,0.882,41.951,0.867
+real_esrgan,1.0,0.923,0.728,39.642,0.845

@@ -1,0 +1,41 @@
+{
+  "step": "track",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:32:54",
+  "duration_s": 18.34,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\video01_provisorio.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "max_centroid_dist_frac": 0.25,
+    "min_iou": 0.05,
+    "max_gap_frames": 5,
+    "compensate_camera_motion": true
+  },
+  "metrics": {
+    "tracks": 15,
+    "main_track": 0,
+    "main_track_observations": 75,
+    "coverage": 0.42134831460674155,
+    "gaps": 0,
+    "camera_motion_ok_frac": 0.9774011299435028,
+    "camera_registered_to_reference_frac": 0.864406779661017,
+    "mean_abs_du_px_per_step": 35.046191100127224,
+    "mean_du_px_s": 58.971377946846744,
+    "mean_dv_px_s": 28.769482556181543,
+    "area_cv": 0.6724037598558955,
+    "orientation_std_deg": 35.397569811000665
+  },
+  "artifacts": []
+}

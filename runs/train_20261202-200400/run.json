@@ -1,0 +1,51 @@
+{
+  "step": "train",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:04:00",
+  "duration_s": 573.34,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "data": "data\\datasets\\sintetico\\data.yaml",
+    "base_model": "yolov8n.pt",
+    "epochs": 15,
+    "imgsz": 416,
+    "batch": 16,
+    "seed": 42,
+    "patience": 15,
+    "device": "cpu",
+    "hsv_h": 0.01,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "degrees": 3.0,
+    "translate": 0.1,
+    "scale": 0.4,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "mosaic": 0.5,
+    "mixup": 0.0
+  },
+  "metrics": {
+    "test_mAP50": 1.0,
+    "test_mAP50_95": 0.7941755612641357,
+    "test_precision": 0.9925182174640088,
+    "test_recall": 1.0,
+    "weights": "models\\pluma_yolo_sintetico.pt",
+    "save_dir": "runs\\train_20261202-200400\\pluma"
+  },
+  "artifacts": [
+    "models/pluma_yolo_sintetico.pt"
+  ]
+}

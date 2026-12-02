@@ -1,0 +1,33 @@
+{
+  "step": "detect",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:14:18",
+  "duration_s": 10.01,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "backend": "yolo",
+    "conf": 0.25
+  },
+  "metrics": {
+    "detections": 120,
+    "frames": 120,
+    "frames_with_detection": 120,
+    "detection_rate": 1.0
+  },
+  "artifacts": [
+    "outputs/synthetic/detections.csv"
+  ]
+}

@@ -1,0 +1,43 @@
+# Metadados do vídeo analisado (seção 3 do guia).
+# PREENCHA os campos marcados com TODO antes da entrega.
+# Horários: informe o horário LOCAL e o fuso (IANA); o código converte para UTC.
+
+video_id: video01
+file: data/raw/Video.mp4
+
+source:
+  type: TODO            # "gravado pelo autor" | "terceiros" (cite a fonte)
+  author: TODO
+  url: null             # se for de terceiros
+  license: null
+  notes: >
+    Arquivo atual é uma gravação de tela (aparece o aviso "Interromper gravação")
+    de um vídeo de queimada de vegetação filmado com a câmera na mão.
+    Substituir pelo vídeo final quando disponível.
+
+recording:
+  start_local: null                   # TODO: data e hora local do INÍCIO, ex. "2026-09-15T14:30:00"
+  timezone: America/Sao_Paulo         # fuso IANA original
+  time_source: TODO                   # "EXIF do celular" | "relato do autor" | "estimado"
+  time_uncertainty_min: 30            # incerteza do horário, em minutos
+
+location:
+  # Coordenadas da CÂMERA (WGS84, graus decimais)
+  lat: null        # TODO, ex. -23.2
+  lon: null        # TODO, ex. -45.9
+  uncertainty_m: 5000     # TODO: incerteza da localização, em metros
+  location_source: TODO   # "GPS do celular" | "Google Maps" | "estimado pelo relato"
+  description: TODO       # ex.: "terreno baldio próximo à rodovia X, município Y/UF"
+
+camera:
+  device: TODO            # ex.: "Samsung Galaxy A54"
+  azimuth_deg: null       # direção para onde a câmera aponta (0=N, 90=L). null = desconhecido
+  handheld: true
+  resolution: [796, 996]  # preenchido automaticamente na extração se divergir
+  fps: 30
+
+conditions:
+  daylight: true
+  sky: "parcialmente nublado"
+  plume_type: "fumaça de queimada de vegetação"
+  confounders: ["nuvens", "céu claro", "postes e fios", "chamas"]

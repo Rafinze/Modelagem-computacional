@@ -1,0 +1,39 @@
+{
+  "step": "segment",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:14:28",
+  "duration_s": 124.07,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "backend": "sam"
+  },
+  "metrics": {
+    "masks": 120,
+    "manual_masks": 0,
+    "area_px_mean": 28113.625,
+    "area_px_median": 18617.0,
+    "area_px_std": 26020.610207696558,
+    "orientation_deg_mean": 7.335116357767487,
+    "orientation_deg_median": 6.894546080502424,
+    "orientation_deg_std": 4.054908860734025,
+    "image_fraction_mean": 0.09151570638020834,
+    "image_fraction_median": 0.06060221354166667,
+    "image_fraction_std": 0.08470250718651223
+  },
+  "artifacts": [
+    "outputs/synthetic/features.csv"
+  ]
+}

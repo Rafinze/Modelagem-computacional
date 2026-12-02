@@ -1,0 +1,38 @@
+{
+  "step": "era5",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-02T20:30:55",
+  "duration_s": 2.18,
+  "git_commit": "sem-commit-modificado",
+  "config_file": "configs\\synthetic.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "source": "file",
+    "netcdf_path": "data/synthetic/era5_sintetico.nc",
+    "variables": [
+      "u10",
+      "v10",
+      "t2m"
+    ],
+    "spatial": "nearest",
+    "temporal": "linear"
+  },
+  "metrics": {
+    "wind_speed_ms": 5.0,
+    "wind_dir_from_deg": 270.0,
+    "status": "compatível",
+    "agreement": 0.8067226890756303
+  },
+  "artifacts": []
+}
