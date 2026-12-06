@@ -1,0 +1,66 @@
+# Metadados: incêndio no Assaí Atacadista, Av. Francisco Sales, Belo Horizonte (03/12/2026).
+# Vídeo de TERCEIROS (Itatiaia, YouTube Shorts). O uso depende do aval da professora:
+# o guia pede validação com vídeo capturado pelo autor.
+#
+# Como o horário foi delimitado:
+#   - início do incêndio: "por volta das 13h" de 03/12/2026 (imprensa, ver referências);
+#   - publicação do vídeo: 2026-12-03T09:06:36-08:00 = 14:06 em Brasília (metadado do YouTube).
+#   Logo, as imagens são de 13h00 a 14h06 (horário local). Adota-se o ponto médio,
+#   13h33, com incerteza de ±35 min. O ERA5 é horário, então a interpolação usa 16h e 17h UTC.
+#
+# Como o local foi definido:
+#   - endereço da loja: Av. Francisco Sales, 898, Santa Efigênia, Belo Horizonte/MG;
+#   - coordenadas da loja: OpenStreetMap (Nominatim), objeto "Assaí Atacado e Varejo".
+#   As coordenadas abaixo são da FONTE da pluma. A câmera fica em algum ponto da vizinhança,
+#   fora do registro. Uma incerteza de 2 km é irrelevante para o ERA5, cuja grade tem cerca de 28 km.
+
+video_id: bh_assai_20261203
+file: data/raw/bh_assai_20261203.mp4   # NÃO versionar (conteúdo de terceiros)
+
+source:
+  type: terceiros
+  author: "Itatiaia (canal @itatiaiaoficial no YouTube)"
+  url: https://www.youtube.com/shorts/6lAaw1v3VjY
+  title: "NOVAS IMAGENS MOSTRAM A PROPORÇÃO DO INCÊNDIO QUE ATINGIU SUPERMERCADO ATACADISTA EM BH"
+  published_utc: "2026-12-03T17:06:36Z"
+  duration_s: 33
+  license: "todos os direitos reservados ao autor; uso acadêmico, arquivo fora do repositório"
+  notes: >
+    O título ("novas imagens") sugere uma compilação de trechos. Para a análise temporal, use
+    só um trecho CONTÍNUO, com a câmera o mais parada possível, e registre abaixo, em
+    clip, o intervalo usado.
+  references:
+    - https://www.itatiaia.com.br/brasil/sudeste/mg/incendio-atinge-supermercado-atacadista-na-area-hospitalar-de-belo-horizonte/
+    - https://portalimpactto.com.br/noticia/19842/incendio-no-assai-em-bh-deixa-uma-pessoa-morta-bombeiros-seguem-no-local-e-retirada-de-escombros-nao-tem-previsao
+    - https://www.cnnbrasil.com.br/nacional/sudeste/mg/incendio-em-supermercado-de-bh-e-finalizado-apos-mais-de-50-horas/
+
+clip:
+  # Trecho contínuo usado na análise, em segundos do vídeo original. Preencher após assistir.
+  start_s: null
+  end_s: null
+
+recording:
+  start_local: "2026-12-03T13:33:00"   # ponto médio da janela 13h00 a 14h06 (ver cabeçalho)
+  timezone: America/Sao_Paulo          # sem horário de verão: UTC-3
+  time_source: "estimado: início do incêndio (imprensa) e horário de publicação (YouTube)"
+  time_uncertainty_min: 35
+
+location:
+  lat: -19.92272
+  lon: -43.92866
+  uncertainty_m: 2000
+  location_source: "endereço da fonte da pluma geocodificado no OpenStreetMap; posição da câmera desconhecida"
+  description: "Assaí Atacadista, Av. Francisco Sales 898, Santa Efigênia (área hospitalar), Belo Horizonte/MG"
+
+camera:
+  device: "desconhecido (celular, vídeo vertical)"
+  azimuth_deg: null      # desconhecido; se reconhecer um prédio no fundo, estime pelo Google Maps
+  handheld: true
+  resolution: null       # preenchido na extração
+  fps: null
+
+conditions:
+  daylight: true
+  sky: "a verificar nas imagens"
+  plume_type: "fumaça escura de incêndio urbano (edificação comercial)"
+  confounders: ["prédios", "chamas", "jatos d'água", "fumaça de várias fontes", "cortes de edição"]

@@ -1,0 +1,14 @@
+# Incêndio no Assaí, Belo Horizonte (03/12/2026). Vídeo de terceiros: ver data/metadata/bh_assai_20261203.yaml.
+# Coloque o arquivo em data/raw/bh_assai_20261203.mp4. Ele não vai para o git.
+# Se o vídeo tiver cortes, recorte antes um trecho contínuo, por exemplo:
+#   ffmpeg -ss <inicio_s> -to <fim_s> -i original.mp4 -c copy data/raw/bh_assai_20261203.mp4
+# e anote o intervalo em clip.start_s / clip.end_s nos metadados.
+#
+# ERA5: o ERA5 sai com cerca de 5 dias de atraso. Em 06/12/2026 o Open-Meteo ainda devolvia
+# NaN para 03/12, 16-17h UTC. Rode a etapa era5 a partir de 08 ou 09/12.
+base: configs/default.yaml
+
+video:
+  path: data/raw/bh_assai_20261203.mp4
+  metadata: data/metadata/bh_assai_20261203.yaml
+  frame_step: 3
