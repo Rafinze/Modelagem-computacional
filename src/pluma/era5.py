@@ -9,6 +9,11 @@ Fontes suportadas:
   open-meteo  mesmo produto ERA5 servido pela Open-Meteo (sem chave). Retorna a
               célula de grade mais próxima e velocidade/direção a 10 m, que são
               convertidas para u, v.
+  open-meteo-ifs  SUBSTITUTO do ERA5 para datas recentes: o ERA5 é publicado com cerca de 5 dias
+              de atraso. Usa o ECMWF IFS 0,25° do mesmo dia e hora (modelo operacional do
+              ECMWF, o mesmo sistema que gera o ERA5, na mesma grade de 0,25°), servido pela
+              API de previsões históricas da Open-Meteo. Não é reanálise: é a análise e a
+              previsão curta operacionais. Troque por ``open-meteo`` quando o ERA5 sair.
   file        NetCDF já baixado
 
 Associação: cada quadro recebe o valor do ponto de grade mais próximo
@@ -31,29 +36,40 @@ import xarray as xr
 from .wind import speed_dir_to_uv, uv_to_speed_dir
 
 OPEN_METEO_URL = "https://archive-api.open-meteo.com/v1/archive"
+OPEN_METEO_HIST_FORECAST_URL = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 
 
 # ------------------------------------------------------------------ download
 def fetch_open_meteo(lat: float, lon: float, start: dt.datetime, end: dt.datetime,
-                     cache: Path | None = None) -> xr.Dataset:
+                     cache: Path | None = None, model: str = "era5") -> xr.Dataset:
+    """``model="era5"`` usa o arquivo de reanálise; outro modelo (ex. ``ecmwf_ifs025``) usa a
+    API de previsões históricas, disponível desde o próprio dia."""
     import requests
 
     params = {
         "latitude": round(lat, 4), "longitude": round(lon, 4),
         "start_date": start.date().isoformat(), "end_date": end.date().isoformat(),
         "hourly": "wind_speed_10m,wind_direction_10m,temperature_2m,relative_humidity_2m",
-        "models": "era5", "wind_speed_unit": "ms", "timezone": "GMT",
+        "models": model, "wind_speed_unit": "ms", "timezone": "GMT",
     }
-    r = requests.get(OPEN_METEO_URL, params=params, timeout=60)
+    url = OPEN_METEO_URL if model == "era5" else OPEN_METEO_HIST_FORECAST_URL
+    r = requests.get(url, params=params, timeout=60)
     r.raise_for_status()
     js = r.json()
     if cache:
         Path(cache).parent.mkdir(parents=True, exist_ok=True)
         Path(cache).write_text(json.dumps(js, indent=1))
-    return open_meteo_to_dataset(js)
+    return open_meteo_to_dataset(js, model)
 
 
-def open_meteo_to_dataset(js: dict) -> xr.Dataset:
+_SOURCE_NAMES = {
+    "era5": "ERA5 (Open-Meteo archive API, model=era5)",
+    "ecmwf_ifs025": "ECMWF IFS 0,25° operacional (Open-Meteo historical forecast API), "
+                    "substituto do ERA5 ainda não publicado",
+}
+
+
+def open_meteo_to_dataset(js: dict, model: str = "era5") -> xr.Dataset:
     h = js["hourly"]
     t = pd.to_datetime(h["time"])  # GMT
     u, v = speed_dir_to_uv(h["wind_speed_10m"], h["wind_direction_10m"])
@@ -65,7 +81,7 @@ def open_meteo_to_dataset(js: dict) -> xr.Dataset:
             "r2": ("time", np.asarray(h.get("relative_humidity_2m", [np.nan] * len(t)), float)),
         },
         coords={"time": t.values},
-        attrs={"source": "Open-Meteo archive API, model=era5",
+        attrs={"source": _SOURCE_NAMES.get(model, f"Open-Meteo, model={model}"),
                "grid_latitude": js.get("latitude"), "grid_longitude": js.get("longitude"),
                "note": "ponto de grade mais próximo retornado pela API"},
     )
@@ -145,9 +161,10 @@ def sample(ds: xr.Dataset, lat: float, lon: float, times_utc: list,
 def load_for_video(cfg: dict, lat: float, lon: float, t0: dt.datetime, t1: dt.datetime,
                    out_dir: Path) -> xr.Dataset:
     src = cfg["era5"]["source"]
-    if src == "open-meteo":
+    if src in ("open-meteo", "open-meteo-ifs"):
+        model = "era5" if src == "open-meteo" else "ecmwf_ifs025"
         return fetch_open_meteo(lat, lon, t0 - dt.timedelta(hours=1), t1 + dt.timedelta(hours=1),
-                                cache=out_dir / "era5_open_meteo.json")
+                                cache=out_dir / f"vento_open_meteo_{model}.json", model=model)
     from .config import resolve
 
     path = resolve(cfg["era5"]["netcdf_path"])

@@ -70,9 +70,11 @@ def extract_step(cfg):
     with Run(cfg, "extract", {"video": video, "step": cfg["video"]["frame_step"]}) as run:
         info = video_info(video)
         missing = meta.missing()
-        df = extract_frames(video, frames_dir, meta, cfg["video"]["frame_step"], cfg["video"].get("max_side"))
+        df = extract_frames(video, frames_dir, meta, cfg["video"]["frame_step"], cfg["video"].get("max_side"),
+                            start_s=cfg["video"].get("start_s"), end_s=cfg["video"].get("end_s"))
         summary = {"video_id": vid, "video": str(cfg["video"]["path"]), **info,
                    "frames_extracted": len(df), "frame_step": cfg["video"]["frame_step"],
+                   "trecho_s": [cfg["video"].get("start_s"), cfg["video"].get("end_s")],
                    "start_utc": meta.start_utc.isoformat() if meta.start_utc else None,
                    "lat": meta.lat, "lon": meta.lon, "metadados_faltando": missing}
         _jdump(summary, out / "video_info.json")
@@ -107,6 +109,9 @@ def segment_step(cfg):
     mdir.mkdir(exist_ok=True)
     for p in mdir.glob("*.png"):
         p.unlink()
+    # Máscaras manuais são REFERÊNCIA para a avaliação. Por padrão não substituem a saída do
+    # segmentador; senão a avaliação compararia a máscara manual com ela mesma (IoU = 1).
+    use_manual = bool(cfg["segmenter"].get("use_manual_masks", False))
     manual = _annotations_dir(vid) / "masks"
     mpp = cfg.get("camera", {}).get("meters_per_pixel")
     rows = []
@@ -122,7 +127,7 @@ def segment_step(cfg):
             boxes = g.sort_values("det_id").to_dict("records")
             stem = Path(fr.file).stem
             man = manual / f"{stem}.png"
-            if man.exists():
+            if use_manual and man.exists():
                 masks = [(imread(str(man), 0) > 127).astype(np.uint8)] * 1
                 boxes = boxes[:1]
                 n_manual += 1
@@ -250,6 +255,14 @@ def era5_step(cfg):
         df = era5.sample(ds, meta.lat, meta.lon, times, cfg["era5"]["spatial"], cfg["era5"]["temporal"])
         df.insert(0, "frame_idx", frames.frame_idx.values)
         df.to_csv(out / "era5_frames.csv", index=False)
+        if df[["u10", "v10"]].isna().all().all():
+            # O ERA5 é publicado com cerca de 5 dias de atraso: datas recentes vêm vazias.
+            msg = (f"ERA5 ainda indisponível para {min(times):%Y-%m-%d %H:%M} UTC "
+                   "(atraso de publicação de ~5 dias); rode de novo a etapa era5 depois")
+            print("[era5] PENDENTE -", msg)
+            _jdump({"status": "pendente", "motivo": msg}, out / "wind_comparison.json")
+            run.log_metric(era5_disponivel=False)
+            return None
         az = cfg.get("camera", {}).get("azimuth_deg")
         az = az if az is not None else meta.azimuth_deg
         u, v = float(df.u10.mean()), float(df.v10.mean())
@@ -414,8 +427,22 @@ def evaluate_step(cfg):
     ecfg = cfg.get("evaluation", {})
     gt_masks = resolve(ecfg["gt_masks_dir"]) if ecfg.get("gt_masks_dir") else _annotations_dir(vid) / "masks"
     gt_labels = _annotations_dir(vid) / "labels"
-    per_img, seg = [], []
-    with Run(cfg, "evaluate", {"gt_masks": gt_masks, "gt_labels": gt_labels}) as run:
+    # Quadros do vídeo usados no treino/validação do detector não entram na métrica de
+    # detecção (vazamento). Desligue com evaluation.exclude_training_frames: false para
+    # detectores que não viram o vídeo (zero-shot ou treinado só com D-Fire).
+    # Se o vídeo entrou no dataset, só os quadros do TESTE contam. Os de treino/validação e os
+    # descartados nas fronteiras dos blocos (vizinhos de quadros de treino) ficam de fora.
+    test_only = None
+    split_p = resolve(cfg["train"]["data_yaml"]).parent / "split.csv"
+    if ecfg.get("exclude_training_frames", True) and split_p.exists():
+        sp = pd.read_csv(split_p)
+        sp = sp[sp.source == vid]
+        if len(sp):
+            test_only = {Path(x).stem for x in sp[sp.split == "test"].image}
+    excl = test_only is not None
+    per_img, seg, n_excl = [], [], 0
+    with Run(cfg, "evaluate", {"gt_masks": gt_masks, "gt_labels": gt_labels,
+                               "exclude_training_frames": bool(excl)}) as run:
         for _, fr in frames.iterrows():
             stem = Path(fr.file).stem
             gm_p = gt_masks / f"{stem}.png"
@@ -423,14 +450,18 @@ def evaluate_step(cfg):
             gt_box, gt_mask = None, None
             if gm_p.exists():
                 gt_mask = (imread(str(gm_p), 0) > 127).astype(np.uint8)
+            if gl_p.exists() and cfg["detector"]["backend"] != "manual":
+                gt_box = read_yolo_labels(gl_p, int(fr.width), int(fr.height))
+            elif gt_mask is not None:
                 f = mask_features(gt_mask)
                 gt_box = [{"x0": f["bbox_x0"], "y0": f["bbox_y0"], "x1": f["bbox_x1"], "y1": f["bbox_y1"]}] if f else []
-            elif gl_p.exists() and cfg["detector"]["backend"] != "manual":
-                gt_box = read_yolo_labels(gl_p, int(fr.width), int(fr.height))
             if gt_box is None:
                 continue
             pred = det[det.frame_idx == fr.frame_idx][["x0", "y0", "x1", "y1", "conf"]].to_dict("records")
-            per_img.append((pred, gt_box))
+            if test_only is not None and stem not in test_only:
+                n_excl += 1
+            else:
+                per_img.append((pred, gt_box))
             if gt_mask is not None:
                 ms = _frame_masks(out, stem)
                 pm = np.maximum.reduce(ms) if ms else np.zeros_like(gt_mask)
@@ -438,17 +469,20 @@ def evaluate_step(cfg):
                 if pm.shape != gt_mask.shape:
                     pm = cv2.resize(pm, gt_mask.shape[::-1], interpolation=cv2.INTER_NEAREST)
                 seg.append({"frame_idx": fr.frame_idx, **seg_metrics(pm, gt_mask)})
-        if not per_img:
+        if not per_img and not seg:
             print("[evaluate] nenhuma referência encontrada (anote quadros em data/annotations/<video>/)")
             return None
-        dm = detection_metrics(per_img)
+        dm = detection_metrics(per_img) if per_img else {}
+        dm["n_quadros"] = len(per_img)
+        dm["quadros_excluidos_por_treino"] = n_excl
         sdf = pd.DataFrame(seg)
         sdf.to_csv(out / "segmentation_eval.csv", index=False)
         res = {"detection@0.5": dm, "segmentation": summarize(sdf, ["iou", "dice", "area_ratio"]) if seg else None}
         _jdump(res, out / "evaluation.json")
         run.log_metric(**{f"det_{k}": v for k, v in dm.items()},
                        **({f"seg_{k}": v for k, v in res["segmentation"].items()} if seg else {}))
-        print(f"[evaluate] P={dm['precision']:.3f} R={dm['recall']:.3f} F1={dm['f1']:.3f}"
+        print(f"[evaluate] detecção em {len(per_img)} quadros ({n_excl} fora do teste do vídeo): "
+              + (f"P={dm['precision']:.3f} R={dm['recall']:.3f} F1={dm['f1']:.3f}" if per_img else "—")
               + (f" | IoU máscara média={res['segmentation']['iou_mean']:.3f}" if seg else ""))
     return res
 

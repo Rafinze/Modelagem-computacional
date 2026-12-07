@@ -1,0 +1,38 @@
+{
+  "step": "era5",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-07T11:41:30",
+  "duration_s": 16.05,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\video01_provisorio.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "source": "open-meteo-ifs",
+    "netcdf_path": "data/external/era5.nc",
+    "variables": [
+      "u10",
+      "v10",
+      "t2m"
+    ],
+    "spatial": "nearest",
+    "temporal": "linear"
+  },
+  "metrics": {
+    "wind_speed_ms": 1.90030720977902,
+    "wind_dir_from_deg": 74.3066831262934,
+    "status": "misto",
+    "agreement": 0.48917748917748916
+  },
+  "artifacts": []
+}

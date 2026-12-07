@@ -100,7 +100,9 @@ def _dataset(cfg, a):
     items = pd.concat(parts, ignore_index=True)
     out = resolve(cfg["train"]["data_yaml"]).parent
     with Run(cfg, "dataset", {"sources": items.source.value_counts().to_dict(), "ratios": cfg["split"]["ratios"]}) as run:
-        info = ds.build_yolo_dataset(items, out, cfg["split"]["ratios"], cfg["seed"])
+        vr = cfg["split"].get("video_ratios")
+        src_r = {v: vr for v in items.source.unique() if v not in ("dfire", "sintetico")} if vr else None
+        info = ds.build_yolo_dataset(items, out, cfg["split"]["ratios"], cfg["seed"], source_ratios=src_r)
         run.log_metric(**{f"{k}_{s}": v for k, d in info["summary"].items() for s, v in d.items()})
         print("[dataset]", out, info["summary"])
 

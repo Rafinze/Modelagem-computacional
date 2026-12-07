@@ -31,8 +31,14 @@ def video_info(path) -> dict:
 
 
 def extract_frames(video_path, out_dir, meta: VideoMeta, step: int = 1,
-                   max_side: int | None = None, jpg_quality: int = 95) -> pd.DataFrame:
-    """Extrai 1 a cada ``step`` quadros. Retorna a tabela de quadros."""
+                   max_side: int | None = None, jpg_quality: int = 95,
+                   start_s: float | None = None, end_s: float | None = None) -> pd.DataFrame:
+    """Extrai 1 a cada ``step`` quadros. Retorna a tabela de quadros.
+
+    ``start_s``/``end_s`` restringem a extração a um trecho do vídeo (ex.: para excluir a
+    vinheta final de um vídeo editado) sem alterar o arquivo original. O índice e o tempo
+    de cada quadro continuam contados a partir do início do vídeo original.
+    """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     info = video_info(video_path)
@@ -44,7 +50,10 @@ def extract_frames(video_path, out_dir, meta: VideoMeta, step: int = 1,
         ok, frame = cap.read()
         if not ok:
             break
-        if idx % step == 0:
+        t_rel = idx / fps
+        if end_s is not None and t_rel > end_s:
+            break
+        if idx % step == 0 and (start_s is None or t_rel >= start_s):
             h, w = frame.shape[:2]
             scale = 1.0
             if max_side and max(h, w) > max_side:

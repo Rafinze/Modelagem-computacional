@@ -1,0 +1,25 @@
+{
+  "detection@0.5": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "mean_iou_matched": 0.8998539091602521,
+    "images": 12,
+    "n_quadros": 12,
+    "quadros_excluidos_por_treino": 39
+  },
+  "segmentation": {
+    "iou_mean": 0.8606113466548975,
+    "iou_median": 0.851208233063112,
+    "iou_std": 0.07241343608138462,
+    "dice_mean": 0.9236181912399086,
+    "dice_median": 0.919624511019655,
+    "dice_std": 0.04240521812285582,
+    "area_ratio_mean": 1.0495383437323076,
+    "area_ratio_median": 1.0111665295488825,
+    "area_ratio_std": 0.0955197251338141
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "step": "era5",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T23:19:56",
+  "duration_s": 5.81,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\default.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "source": "open-meteo",
+    "netcdf_path": "data/external/era5.nc",
+    "variables": [
+      "u10",
+      "v10",
+      "t2m"
+    ],
+    "spatial": "nearest",
+    "temporal": "linear"
+  },
+  "metrics": {
+    "era5_disponivel": false
+  },
+  "artifacts": []
+}

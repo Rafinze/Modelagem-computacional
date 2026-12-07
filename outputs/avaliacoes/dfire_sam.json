@@ -1,0 +1,25 @@
+{
+  "detection@0.5": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 51,
+    "precision": NaN,
+    "recall": 0.0,
+    "f1": NaN,
+    "mean_iou_matched": NaN,
+    "images": 51,
+    "n_quadros": 51,
+    "quadros_excluidos_por_treino": 0
+  },
+  "segmentation": {
+    "iou_mean": 0.0,
+    "iou_median": 0.0,
+    "iou_std": 0.0,
+    "dice_mean": 0.0,
+    "dice_median": 0.0,
+    "dice_std": 0.0,
+    "area_ratio_mean": 0.0,
+    "area_ratio_median": 0.0,
+    "area_ratio_std": 0.0
+  }
+}

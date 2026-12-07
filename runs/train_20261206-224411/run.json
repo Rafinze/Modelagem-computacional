@@ -1,0 +1,51 @@
+{
+  "step": "train",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T22:44:11",
+  "duration_s": 56.72,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\default.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "data": "data\\datasets\\pluma\\data.yaml",
+    "base_model": "yolov8n.pt",
+    "epochs": 1,
+    "imgsz": 640,
+    "batch": 16,
+    "seed": 42,
+    "patience": 15,
+    "device": null,
+    "hsv_h": 0.01,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "degrees": 3.0,
+    "translate": 0.1,
+    "scale": 0.4,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "mosaic": 0.5,
+    "mixup": 0.0
+  },
+  "metrics": {
+    "test_mAP50": 0.0012925373401736478,
+    "test_mAP50_95": 0.00020443080357892188,
+    "test_precision": 0.0023531514357202432,
+    "test_recall": 0.19458128078817735,
+    "weights": "models\\pluma_yolo.pt",
+    "save_dir": "runs\\train_20261206-224411\\pluma"
+  },
+  "artifacts": [
+    "models/pluma_yolo.pt"
+  ]
+}

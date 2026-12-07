@@ -10,6 +10,10 @@ video:
   metadata: data/metadata/video_metadata.yaml
   # Amostragem de quadros: extrair 1 a cada N quadros
   frame_step: 3
+  # Trecho analisado, em segundos do vídeo original (null = do início / até o fim).
+  # O vídeo atual termina com a vinheta do O Globo a partir de 40,8 s.
+  start_s: null
+  end_s: 40.5
   # Redimensionar o lado maior para este valor (null = manter original)
   max_side: null
 
@@ -34,6 +38,9 @@ detector:
   class_name: pluma
 
 segmenter:
+  # Máscaras de data/annotations/<video>/masks/ são referência da AVALIAÇÃO. false = não
+  # substituem a saída do segmentador (senão o IoU compararia a máscara manual com ela mesma).
+  use_manual_masks: false
   # sam      -> SAM / MobileSAM com a caixa do YOLO como prompt
   # grabcut  -> segmentação clássica dentro da caixa (sem pesos, mais rápida)
   backend: sam
@@ -57,8 +64,12 @@ camera:
 era5:
   # cds     -> API oficial do Copernicus CDS (precisa de ~/.cdsapirc)
   # open-meteo -> reanálise ERA5 servida pela Open-Meteo (sem chave)
+  # open-meteo-ifs -> SUBSTITUTO: ECMWF IFS 0,25° do mesmo dia e hora, para quando o ERA5
+  #                  ainda não saiu (atraso de ~5 dias). Documentar no relatório.
   # file    -> NetCDF já baixado (netcdf_path)
-  source: open-meteo
+  # O vídeo de 06/12/2026 usa o IFS até o ERA5 ser publicado (por volta de 11/12):
+  # depois, troque para open-meteo e rode de novo a etapa era5.
+  source: open-meteo-ifs
   netcdf_path: data/external/era5.nc
   variables: [u10, v10, t2m]
   # Método de associação espaço-temporal
@@ -90,7 +101,7 @@ train:
   imgsz: 640
   batch: 16
   patience: 15
-  device: cpu
+  device: null        # null = GPU NVIDIA se o PyTorch tiver CUDA, senão CPU; ou "0", "cpu"
   # Aumento de dados: apenas variações plausíveis para fumaça/pluma
   augment:
     hsv_h: 0.01
@@ -107,6 +118,14 @@ train:
 split:
   # Divisão agrupada (por vídeo/sequência/data). Ver src/pluma/dataset.py
   ratios: {train: 0.7, val: 0.15, test: 0.15}
+  # Proporções próprias dos vídeos anotados (divididos por blocos temporais, à parte do D-Fire).
+  # Teste maior porque há poucos quadros anotados: o teste do vídeo é o que mede a generalização.
+  video_ratios: {train: 0.5, val: 0.2, test: 0.3}
   # Para um único vídeo: blocos temporais contíguos e quadros descartados nas fronteiras
   block_seconds: 3.0
   gap_seconds: 1.0
+
+evaluation:
+  # Exclui da métrica de detecção os quadros do vídeo que caíram no treino/validação
+  # (data/datasets/pluma/split.csv). Use false para detectores que nunca viram o vídeo.
+  exclude_training_frames: true

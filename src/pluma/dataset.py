@@ -55,13 +55,22 @@ def temporal_blocks(frame_idx: np.ndarray, fps: float, block_s: float, gap_s: fl
 
 
 def build_yolo_dataset(items: pd.DataFrame, out_dir: Path, ratios: dict, seed: int = 42,
-                       class_names=("pluma",)) -> dict:
-    """``items``: colunas image (caminho), label (caminho .txt), group.
-    Copia para out_dir/{images,labels}/{train,val,test} e escreve data.yaml."""
+                       class_names=("pluma",), source_ratios: dict | None = None) -> dict:
+    """``items``: colunas image (caminho), label (caminho .txt), group e source.
+    Copia para out_dir/{images,labels}/{train,val,test} e escreve data.yaml.
+
+    A divisão por grupos é feita SEPARADAMENTE para cada fonte. Assim, um vídeo com poucos
+    blocos não fica com um teste minúsculo só porque foi sorteado junto com milhares de
+    imagens do D-Fire. ``source_ratios`` permite proporções próprias para cada fonte."""
     out_dir = Path(out_dir)
     if out_dir.exists():
         shutil.rmtree(out_dir)
-    assign = group_split(items["group"].tolist(), ratios, seed)
+    source_ratios = source_ratios or {}
+    assign = {}
+    srcs = items["source"] if "source" in items else pd.Series("todos", index=items.index)
+    for src in sorted(srcs.unique()):
+        groups = items.loc[srcs == src, "group"].tolist()
+        assign.update(group_split(groups, source_ratios.get(src, ratios), seed))
     items = items.copy()
     items["split"] = items["group"].map(assign)
     for _, r in items.iterrows():

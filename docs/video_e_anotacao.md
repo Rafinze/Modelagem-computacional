@@ -61,22 +61,50 @@ Faça a anotação em duas camadas:
    - Uns 30 a 60 quadros espalhados ao longo do vídeo bastam para avaliar.
 2. **Máscaras de referência:** para uns 10 quadros, desenhe o contorno da pluma (CVAT, polígono)
    e exporte como PNG binário (255 = pluma) em `data/annotations/<video>/masks/<quadro>.png`.
-   Essas máscaras são usadas para:
-   - medir o IoU da segmentação automática (`python -m pluma evaluate`);
-   - substituir a máscara automática no cálculo dos atributos.
+   Essas máscaras servem para medir o IoU da segmentação automática (`python -m pluma evaluate`).
+   Por padrão elas **não** substituem a máscara automática (`segmenter.use_manual_masks: false`);
+   senão a avaliação compararia a máscara manual com ela mesma.
 
-## Dados públicos para treinar o detector
+Quadros anotados que entraram no treino ou na validação do detector (lista em
+`data/datasets/pluma/split.csv`) ficam fora da métrica de detecção
+(`evaluation.exclude_training_frames`).
 
-**D-Fire** (Venâncio et al., 2022, *Neural Computing and Applications*; licença CC0): mais de 21 mil
-imagens de fumaça e fogo, já rotuladas no formato YOLO.
-- Download: links no README de https://github.com/gaia-solutions-on-demand/DFireDataset
-  (OneDrive) ou a versão no Kaggle.
-- Depois de baixar e descompactar em `data/external/dfire/`:
+### Passo a passo no CVAT (video01)
 
-```powershell
-python -m pluma dataset --dfire data/external/dfire --dfire-max 3000 --smoke-class 0
-python -m pluma train --epochs 50
-```
+Arquivos prontos em `data/interim/cvat/`:
+- `1_imagens_video01.zip`: os 51 quadros (`data/annotations/video01/quadros_para_anotar.txt`);
+- `2_pre_anotacao_yolo11.zip`: as caixas do YOLOE como ponto de partida;
+- os 10 quadros para máscara estão em `data/annotations/video01/quadros_para_mascara.txt`.
 
-Confira no arquivo de classes do download qual id corresponde a *smoke*: nas versões YOLO usuais
-é o 0, mas o README do projeto não fixa esse número.
+1. Em https://app.cvat.ai, entre com sua conta (o plano gratuito basta) e crie uma
+   **task** (*Tasks → + → Create a new task*).
+   - Crie **um único rótulo**, `pluma` (tipo *Any*, para aceitar retângulo e polígono).
+   - Em *Select files*, envie `1_imagens_video01.zip`.
+2. Abra a task e importe o ponto de partida: *Actions → Upload annotations* → formato
+   **YOLO 1.1** → `2_pre_anotacao_yolo11.zip`.
+3. Revise quadro a quadro (setas `F` e `D`, ou `→` e `←`):
+   - a caixa deve cobrir **toda a fumaça visível** e **excluir as chamas**;
+   - se a fumaça encosta na borda, a caixa vai até a borda;
+   - use **uma** caixa por massa de fumaça contínua e apague caixas duplicadas ou partidas;
+   - desenhe a caixa que faltar com o retângulo (tecla `N`) e apague caixas erradas com `Del`;
+   - num quadro sem fumaça, não deixe nenhuma caixa.
+4. Nos 10 quadros de `quadros_para_mascara.txt`, desenhe também um **polígono** em volta da
+   fumaça:
+   - use a ferramenta de polígono, com uns 20 a 40 pontos seguindo a borda;
+   - exclua as chamas e o que estiver na frente da fumaça;
+   - termine o polígono com `N`.
+5. Salve (`Ctrl+S`) e exporte duas vezes (*Actions → Export task dataset*, sem marcar
+   "Save images"):
+   - formato **YOLO 1.1** para as caixas;
+   - formato **CVAT for images 1.1** para as máscaras: ele guarda os pontos dos polígonos.
+     O formato "Segmentation mask 1.1" não serve aqui, porque pinta a caixa por cima do
+     polígono e o contorno se perde.
+6. Importe para o projeto:
+   ```powershell
+   python scripts/importar_cvat.py --caixas "<zip YOLO 1.1>" --mascaras "<zip CVAT for images 1.1>"
+   ```
+   O script grava `data/annotations/video01/labels/` e `.../masks/` (PNG com 255 = pluma) e
+   confere nomes e tamanhos.
+
+Se o export YOLO trouxer, nos quadros de máscara, uma segunda caixa quase igual à primeira
+(gerada a partir do polígono), o script descarta a duplicata (IoU > 0,8 entre as caixas).

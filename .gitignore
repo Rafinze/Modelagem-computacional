@@ -26,4 +26,12 @@ runs_*.log
 
 # execução provisória no vídeo atual (detector zero-shot): não é resultado
 outputs/video01/
+outputs/video01_*/
 runs/**/args.yaml
+
+# Modelo de texto baixado pelo YOLOE (572 MB)
+mobileclip*.ts
+
+# Mosaicos de treino/validação: contêm quadros do vídeo de terceiros
+runs/**/train_batch*.jpg
+runs/**/val_batch*.jpg

@@ -1,0 +1,47 @@
+{
+  "step": "evaluate",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-07T15:16:31",
+  "duration_s": 0.45,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\default.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "gt_masks": "data\\annotations\\video01\\masks",
+    "gt_labels": "data\\annotations\\video01\\labels",
+    "exclude_training_frames": true
+  },
+  "metrics": {
+    "det_tp": 12,
+    "det_fp": 0,
+    "det_fn": 0,
+    "det_precision": 1.0,
+    "det_recall": 1.0,
+    "det_f1": 1.0,
+    "det_mean_iou_matched": 0.8998539091602521,
+    "det_images": 12,
+    "det_n_quadros": 12,
+    "det_quadros_excluidos_por_treino": 39,
+    "seg_iou_mean": 0.8606113466548975,
+    "seg_iou_median": 0.851208233063112,
+    "seg_iou_std": 0.07241343608138462,
+    "seg_dice_mean": 0.9236181912399086,
+    "seg_dice_median": 0.919624511019655,
+    "seg_dice_std": 0.04240521812285582,
+    "seg_area_ratio_mean": 1.0495383437323076,
+    "seg_area_ratio_median": 1.0111665295488825,
+    "seg_area_ratio_std": 0.0955197251338141
+  },
+  "artifacts": []
+}

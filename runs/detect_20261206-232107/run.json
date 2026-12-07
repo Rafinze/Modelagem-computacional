@@ -1,0 +1,33 @@
+{
+  "step": "detect",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T23:21:07",
+  "duration_s": 65.92,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\video01_provisorio.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "backend": "yoloe",
+    "conf": 0.05
+  },
+  "metrics": {
+    "detections": 424,
+    "frames": 406,
+    "frames_with_detection": 380,
+    "detection_rate": 0.9359605911330049
+  },
+  "artifacts": [
+    "outputs/video01/detections.csv"
+  ]
+}

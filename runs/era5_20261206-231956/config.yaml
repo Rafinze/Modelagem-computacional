@@ -1,0 +1,84 @@
+seed: 42
+video:
+  path: data/raw/Video.mp4
+  metadata: data/metadata/video_metadata.yaml
+  frame_step: 3
+  start_s: null
+  end_s: 40.5
+  max_side: null
+paths:
+  frames: data/interim/frames
+  outputs: outputs
+  runs: runs
+detector:
+  backend: yolo
+  weights: models/pluma_yolo.pt
+  open_vocab_weights: yoloe-11s-seg.pt
+  world_weights: yolov8s-worldv2.pt
+  open_vocab_prompts:
+  - smoke
+  conf: 0.25
+  iou: 0.5
+  imgsz: 640
+  class_name: pluma
+segmenter:
+  backend: sam
+  sam_weights: mobile_sam.pt
+  min_area_px: 50
+tracking:
+  max_centroid_dist_frac: 0.25
+  min_iou: 0.05
+  max_gap_frames: 5
+  compensate_camera_motion: true
+camera:
+  azimuth_deg: null
+  meters_per_pixel: null
+era5:
+  source: open-meteo
+  netcdf_path: data/external/era5.nc
+  variables:
+  - u10
+  - v10
+  - t2m
+  spatial: nearest
+  temporal: linear
+beer_lambert:
+  gamma: 2.2
+  background: poly
+  inpaint_radius: 15
+  n_profiles: 12
+  profile_half_width_frac: 0.6
+  path_radiance: auto
+  tau_sat: 1.5
+  source_end: auto
+superres:
+  downscale: 4
+  model: realesr-general-x4v3
+  weights: models/realesr-general-x4v3.pth
+  max_frames: 15
+train:
+  data_yaml: data/datasets/pluma/data.yaml
+  base_model: yolov8n.pt
+  epochs: 50
+  imgsz: 640
+  batch: 16
+  patience: 15
+  device: null
+  augment:
+    hsv_h: 0.01
+    hsv_s: 0.4
+    hsv_v: 0.4
+    degrees: 3.0
+    translate: 0.1
+    scale: 0.4
+    fliplr: 0.5
+    flipud: 0.0
+    mosaic: 0.5
+    mixup: 0.0
+split:
+  ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  block_seconds: 3.0
+  gap_seconds: 1.0

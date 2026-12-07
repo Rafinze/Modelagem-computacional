@@ -1,0 +1,32 @@
+{
+  "step": "extract",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T23:20:49",
+  "duration_s": 17.88,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\video01_provisorio.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "video": "data\\raw\\Video.mp4",
+    "step": 3
+  },
+  "metrics": {
+    "frames": 406,
+    "duration_s": 42.53333333333333,
+    "metadados_faltando": 0
+  },
+  "artifacts": [
+    "data/interim/frames/video01/frames.csv"
+  ]
+}

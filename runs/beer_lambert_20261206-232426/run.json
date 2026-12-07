@@ -1,0 +1,41 @@
+{
+  "step": "beer_lambert",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T23:24:26",
+  "duration_s": 4.38,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\video01_provisorio.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "gamma": 2.2,
+    "background": "poly",
+    "inpaint_radius": 15,
+    "n_profiles": 12,
+    "profile_half_width_frac": 0.6,
+    "path_radiance": "auto",
+    "tau_sat": 1.5,
+    "source_end": "auto"
+  },
+  "metrics": {
+    "profiles": 120,
+    "good_fits_r2>0.5": 37,
+    "median_profile_r2": 0.33976868987067926,
+    "tau_integral_cv": 0.9385323104836921,
+    "scattering_frames": 0,
+    "truth": null,
+    "b_est": 0.5843598828996923,
+    "a_est": 2.5048863538085486
+  },
+  "artifacts": []
+}

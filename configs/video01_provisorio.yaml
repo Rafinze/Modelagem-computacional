@@ -11,3 +11,7 @@ detector:
 
 segmenter:
   backend: sam
+
+# O YOLOE não foi treinado com o vídeo: todos os quadros anotados valem para a avaliação.
+evaluation:
+  exclude_training_frames: false

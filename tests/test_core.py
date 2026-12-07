@@ -262,3 +262,46 @@ def test_phase_fallback_on_smooth_scene():
     M, info = camera_motion.estimate_motion(img, moved)
     assert info["ok"]
     assert info["dx"] == pytest.approx(4, abs=0.7) and info["dy"] == pytest.approx(-3, abs=0.7)
+
+
+def test_extract_frames_trim(tmp_path):
+    """end_s/start_s restringem o trecho sem renumerar os quadros do vídeo original."""
+    from pluma.frames import extract_frames
+    vp = tmp_path / "v.avi"
+    w = cv2.VideoWriter(str(vp), cv2.VideoWriter_fourcc(*"MJPG"), 10, (32, 24))
+    for i in range(30):
+        w.write(np.full((24, 32, 3), i * 8, np.uint8))
+    w.release()
+    meta = VideoMeta({"video_id": "t", "recording": {"start_local": "2026-01-01T12:00:00",
+                                                     "timezone": "UTC"}})
+    df = extract_frames(vp, tmp_path / "f", meta, step=2, start_s=0.5, end_s=2.0)
+    assert df.frame_idx.min() == 6 and df.frame_idx.max() == 20
+    assert df.t_rel_s.iloc[0] == pytest.approx(0.6)
+    assert df.t_utc.iloc[0].startswith("2026-01-01T12:00:00.6")
+
+
+def test_open_meteo_ifs_substitute_is_labeled():
+    """O substituto IFS precisa ficar identificado no produto (não pode passar por ERA5)."""
+    js = {"latitude": -22.75, "longitude": -43.25,
+          "hourly": {"time": ["2026-12-06T19:00"], "wind_speed_10m": [2.0],
+                     "wind_direction_10m": [90.0], "temperature_2m": [20.0]}}
+    ds = open_meteo_to_dataset(js, "ecmwf_ifs025")
+    assert "IFS" in ds.attrs["source"] and "substituto" in ds.attrs["source"]
+    assert float(ds.u10[0]) == pytest.approx(-2.0, abs=1e-6)  # vento DE leste sopra para oeste
+    assert "ERA5" in open_meteo_to_dataset(js).attrs["source"]
+
+
+def test_split_per_source(tmp_path):
+    """Cada fonte é dividida à parte: o vídeo tem teste próprio, mesmo ao lado de muitas imagens."""
+    from pluma.dataset import build_yolo_dataset
+    rows = [{"image": str(tmp_path / f"d{i}.jpg"), "label": str(tmp_path / f"d{i}.txt"),
+             "group": f"dfire_{i // 20}", "source": "dfire"} for i in range(2000)]
+    rows += [{"image": str(tmp_path / f"v{i}.jpg"), "label": str(tmp_path / f"v{i}.txt"),
+              "group": f"video01_bloco_{i // 3:03d}", "source": "video01"} for i in range(30)]
+    items = pd.DataFrame(rows)
+    build_yolo_dataset(items, tmp_path / "ds", {"train": 0.7, "val": 0.15, "test": 0.15}, 42,
+                       source_ratios={"video01": {"train": 0.5, "val": 0.2, "test": 0.3}})
+    sp = pd.read_csv(tmp_path / "ds" / "split.csv")
+    v = sp[sp.source == "video01"]
+    assert (v.split == "test").sum() == 9                                # 3 de 10 blocos
+    assert v.groupby("group").split.nunique().max() == 1                # bloco não se divide

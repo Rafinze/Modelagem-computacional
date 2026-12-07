@@ -1,0 +1,44 @@
+{
+  "step": "superres",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T23:25:02",
+  "duration_s": 38.03,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\video01_provisorio.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "downscale": 4,
+    "model": "realesr-general-x4v3",
+    "weights": "models/realesr-general-x4v3.pth",
+    "max_frames": 15
+  },
+  "metrics": {
+    "baixa_res_deteccao": 0.0,
+    "baixa_res_box_iou": NaN,
+    "baixa_res_mask_iou": NaN,
+    "baixa_res_psnr": 23.906,
+    "baixa_res_conf": NaN,
+    "bicubica_deteccao": 0.667,
+    "bicubica_box_iou": 0.815,
+    "bicubica_mask_iou": 0.842,
+    "bicubica_psnr": 25.336,
+    "bicubica_conf": 0.118,
+    "real_esrgan_deteccao": 1.0,
+    "real_esrgan_box_iou": 0.756,
+    "real_esrgan_mask_iou": 0.724,
+    "real_esrgan_psnr": 22.678,
+    "real_esrgan_conf": 0.156
+  },
+  "artifacts": []
+}

@@ -1,0 +1,9 @@
+# Detector treinado SÓ com o D-Fire (models/pluma_yolo_dfire.pt), para medir a generalização
+# para o vídeo. Ele nunca viu o vídeo, então todos os quadros anotados entram na avaliação.
+base: configs/default.yaml
+
+detector:
+  weights: models/pluma_yolo_dfire.pt
+
+evaluation:
+  exclude_training_frames: false

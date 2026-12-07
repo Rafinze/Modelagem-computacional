@@ -1,0 +1,39 @@
+{
+  "step": "segment",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-06T23:17:05",
+  "duration_s": 2.41,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\default.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "backend": "sam"
+  },
+  "metrics": {
+    "masks": 2,
+    "manual_masks": 0,
+    "area_px_mean": 73919.5,
+    "area_px_median": 73919.5,
+    "area_px_std": 2933.786035142986,
+    "orientation_deg_mean": -42.9721383545911,
+    "orientation_deg_median": -42.9721383545911,
+    "orientation_deg_std": 32.08808536285774,
+    "image_fraction_mean": 0.1852507618589358,
+    "image_fraction_median": 0.1852507618589358,
+    "image_fraction_std": 0.0073524049559499805
+  },
+  "artifacts": [
+    "outputs/video01/features.csv"
+  ]
+}

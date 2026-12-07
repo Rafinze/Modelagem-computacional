@@ -1,0 +1,40 @@
+{
+  "step": "dataset",
+  "status": "ok",
+  "error": null,
+  "started": "2026-12-07T14:32:23",
+  "duration_s": 14.02,
+  "git_commit": "31441e8-modificado",
+  "config_file": "configs\\default.yaml",
+  "seed": 42,
+  "libs": {
+    "python": "3.13.14",
+    "numpy": "2.5.1",
+    "cv2": "5.1.0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.225",
+    "xarray": "2026.9.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "params": {
+    "sources": {
+      "dfire": 3000,
+      "video01": 34
+    },
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    }
+  },
+  "metrics": {
+    "images_test": 527,
+    "images_train": 2086,
+    "images_val": 421,
+    "groups_test": 6,
+    "groups_train": 30,
+    "groups_val": 7
+  },
+  "artifacts": []
+}

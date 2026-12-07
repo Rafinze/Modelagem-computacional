@@ -48,8 +48,12 @@ def write_report(cfg) -> Path:
     L += ["## 2. Detecção e segmentação", ""]
     if ev:
         d = ev["detection@0.5"]
-        L += [f"- Detecção (IoU ≥ 0,5) em {d['images']} quadros de referência: precisão **{_f(d['precision'], 3)}**, "
-              f"revocação **{_f(d['recall'], 3)}**, F1 **{_f(d['f1'], 3)}**."]
+        if d.get("precision") is not None:
+            L += [f"- Detecção (IoU ≥ 0,5) em {d['images']} quadros de referência: precisão **{_f(d['precision'], 3)}**, "
+                  f"revocação **{_f(d['recall'], 3)}**, F1 **{_f(d['f1'], 3)}**."]
+        if d.get("quadros_excluidos_por_treino"):
+            L += [f"- {d['quadros_excluidos_por_treino']} quadros anotados ficaram fora da métrica de detecção "
+                  "porque não estão no teste do vídeo (treino, validação ou fronteira de bloco)."]
         if ev.get("segmentation"):
             s = ev["segmentation"]
             L += [f"- Segmentação: IoU médio **{_f(s.get('iou_mean'), 3)}** (mediana {_f(s.get('iou_median'), 3)}), "
@@ -69,15 +73,15 @@ def write_report(cfg) -> Path:
           f"- Deslocamento líquido: {json.dumps({k: round(v, 1) if isinstance(v, float) else v for k, v in (trk.get('net_displacement') or {}).items()}, ensure_ascii=False)}",
           f"- Variabilidade: CV da área = {_f(trk.get('area_cv'))}, desvio-padrão da orientação = {_f(trk.get('orientation_std_deg'), 1)}°.",
           "", "![séries](figs/series_temporais.png)", "", "![trajetória](figs/trajetoria.png)", "",
-          "## 4. Vento (ERA5) × deslocamento", ""]
-    if wind.get("status") == "pulado":
+          "## 4. Vento (ERA5 ou substituto) × deslocamento", ""]
+    if wind.get("status") in ("pulado", "pendente"):
         L += [f"- {wind.get('motivo')}"]
     elif wind:
         c = wind.get("comparison", {})
         L += [f"- Produto: {wind.get('product')}; ponto de grade {wind.get('grid_point')}.",
               f"- Vento a 10 m: {_f(wind.get('wind_speed_ms'), 1)} m/s vindo de {_f(wind.get('wind_dir_from_deg'), 0)}° "
               f"(u = {_f(wind.get('u10_ms'))}, v = {_f(wind.get('v10_ms'))} m/s); T2m = {_f(wind.get('t2m_C'), 1)} °C.",
-              f"- Azimute da câmera: {wind.get('camera_azimuth_deg')}. Componente do vento para a direita da imagem: "
+              f"- Azimute da câmera: {wind.get('camera_azimuth_deg') if wind.get('camera_azimuth_deg') is not None else 'desconhecido'}. Componente do vento para a direita da imagem: "
               f"{_f(c.get('wind_right_ms'))} m/s; ao longo da visada: {_f(c.get('wind_forward_ms'))} m/s.",
               f"- Concordância de sinal (Δu × vento): {_f(c.get('agreement'))} em {c.get('n_steps')} passos → **{c.get('status')}**.",
               "", "![vento](figs/vento_vs_deslocamento.png)"]
