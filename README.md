@@ -2,6 +2,11 @@
 
 Trabalho da disciplina **Modelagem Computacional** (UNIFESP, Profa. Raquel Lobosco).
 
+Alunos: Rafael Pires Moreira Silva e Yago Koki
+
+Link do video explicativo: https://youtu.be/wjRiRQ5ZQWk
+
+
 O pipeline faz o seguinte:
 - detecta a pluma com **YOLO** e a segmenta com **SAM** (ou GrabCut);
 - mede os atributos visuais da pluma e acompanha sua evolução no tempo, compensando o movimento da câmera;
